@@ -1,0 +1,32 @@
+# Production configuration for Zero-Human ML Agent
+data:
+  max_missing_threshold: 0.2
+  outlier_method: "iqr"
+  correlation_threshold: 0.9
+  scaling_method: "robust"
+  test_size: 0.2
+  random_state: 42
+
+features:
+  enable_polynomial_features: false
+  enable_interaction_features: true
+  max_features: 100
+  feature_selection_method: "mutual_info"
+  categorical_encoding: "target"
+
+models:
+  enable_hyperparameter_optimization: true
+  optimization_trials: 200
+  cv_folds: 10
+  test_size: 0.2
+  random_state: 42
+
+api:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+
+monitoring:
+  enable_performance_tracking: true
+  log_level: "WARNING"
+  metrics_retention_days: 90

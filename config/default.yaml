@@ -1,0 +1,43 @@
+# Default configuration for Zero-Human ML Agent
+data:
+  max_missing_threshold: 0.3
+  outlier_method: "iqr"
+  correlation_threshold: 0.95
+  scaling_method: "standard"
+  test_size: 0.2
+  random_state: 42
+
+features:
+  enable_polynomial_features: true
+  enable_interaction_features: true
+  max_features: 50
+  feature_selection_method: "mutual_info"
+  categorical_encoding: "onehot"
+
+models:
+  enable_hyperparameter_optimization: true
+  optimization_trials: 100
+  cv_folds: 5
+  test_size: 0.2
+  random_state: 42
+  algorithms:
+    - "RandomForest"
+    - "XGBoost"
+    - "LightGBM"
+    - "LogisticRegression"
+    - "SVM"
+
+visualization:
+  theme: "plotly_white"
+  color_palette: "viridis"
+  figure_size: [800, 600]
+
+api:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+
+monitoring:
+  enable_performance_tracking: true
+  log_level: "INFO"
+  metrics_retention_days: 30
